@@ -269,23 +269,30 @@ export default function Skills() {
           duration: 1.1,
           ease: "expo.out",
           stagger: 0.1,
-          scrollTrigger: { trigger: headRef.current, start: "top 85%" },
+          scrollTrigger: { trigger: headRef.current, start: "top 90%" },
         });
         q("[data-card]").forEach((card, i) => {
           gsap
-            .timeline({ scrollTrigger: { trigger: card, start: "top 90%" }, delay: (i % 2) * 0.08 })
+            // The card's CSS opacity transition (for hover dimming) is switched off during the
+            // entrance, otherwise it smooths every frame of the fade and the card shows up late.
+            .timeline({
+              scrollTrigger: { trigger: card, start: "top bottom-=60" },
+              delay: (i % 2) * 0.06,
+              onStart: () => gsap.set(card, { transition: "none" }),
+              onComplete: () => gsap.set(card, { clearProps: "transition" }),
+            })
             .from(card, {
-              y: 70,
-              rotationX: -16,
-              scale: 0.96,
+              y: 50,
+              rotationX: -14,
+              scale: 0.97,
               transformPerspective: 1200,
               transformOrigin: "50% 100%",
               autoAlpha: 0,
-              duration: 1.3,
+              duration: 0.9,
               ease: "expo.out",
               clearProps: "opacity,visibility",
             })
-            .from(card.querySelectorAll("[data-chip]"), { autoAlpha: 0, y: 10, duration: 0.5, ease: "power2.out", stagger: 0.05, clearProps: "opacity,visibility" }, 0.45);
+            .from(card.querySelectorAll("[data-chip]"), { autoAlpha: 0, y: 8, duration: 0.4, ease: "power2.out", stagger: 0.04, clearProps: "opacity,visibility" }, 0.3);
         });
 
         // Loops, each running only while its card is on screen
@@ -360,14 +367,14 @@ export default function Skills() {
         // Certifications: cards flip up, seals pop in, rings turn continuously
         q("[data-cert]").forEach((card, i) => {
           gsap
-            .timeline({ scrollTrigger: { trigger: card, start: "top 92%" }, delay: i * 0.08 })
+            .timeline({ scrollTrigger: { trigger: card, start: "top bottom-=60" }, delay: i * 0.06 })
             .from(card, {
-              y: 60,
+              y: 50,
               rotationX: -14,
               transformPerspective: 1200,
               transformOrigin: "50% 100%",
               autoAlpha: 0,
-              duration: 1.2,
+              duration: 0.9,
               ease: "expo.out",
               clearProps: "opacity,visibility",
             })

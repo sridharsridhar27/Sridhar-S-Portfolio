@@ -11,7 +11,7 @@ const PROJECTS = [
   {
     name: "Voice of Tirupattur",
     type: "Website",
-    summary: "TVK's grievance portal for Tirupattur: citizens raise and track issues, verified by SMS OTP.",
+    summary: "A public grievance portal for Tirupattur, enabling citizens to submit, manage, and track local issues with SMS OTP verification.",
     stack: ["Next.js", "Express.js", "PostgreSQL", "Prisma", "Cloudflare R2", "MSG91 OTP"],
     live: "https://voiceoftirupattur.com/",
     repos: [{ label: "GitHub", url: "https://github.com/sridharsridhar27/MLA-WEBSITE" }],

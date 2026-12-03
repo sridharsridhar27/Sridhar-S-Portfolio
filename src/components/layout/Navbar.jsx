@@ -69,7 +69,8 @@ function Wordmark({ reduce }) {
   }, [reduce]);
 
   return (
-    <span className="flex items-baseline" onMouseEnter={() => decode()} onFocus={() => decode()}>
+    <span className="flex flex-col" onMouseEnter={() => decode()} onFocus={() => decode()}>
+    <span className="flex items-baseline">
       <span aria-hidden="true" className="flex">
         {WORDMARK.map((final, i) => (
           <span key={i} className="relative inline-block">
@@ -97,6 +98,20 @@ function Wordmark({ reduce }) {
           transition={reduce ? undefined : { duration: 1.1, times: [0, 0.5, 0.55, 1], repeat: Infinity, ease: "linear" }}
         />
       </span>
+    </span>
+
+      {/* Designation */}
+      <motion.span
+        aria-hidden="true"
+        initial={reduce ? false : { opacity: 0, y: 6 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8, ease: EASE, delay: 1.5 }}
+        className="mt-1 flex items-center gap-1.5 font-sans text-[0.68rem] font-medium tracking-normal whitespace-nowrap text-muted md:text-xs"
+        style={{ fontStretch: "100%" }}
+      >
+        <span className="size-1 rounded-full bg-terracotta" />
+        Full-stack developer
+      </motion.span>
     </span>
   );
 }
@@ -200,7 +215,7 @@ export default function Navbar() {
             <a
               href="#"
               onClick={(e) => go(e, null)}
-              aria-label="Sridhar S, back to top"
+              aria-label="Sridhar S, full-stack developer. Back to top"
               className="group -m-1 rounded-[8px] p-1 font-display text-lg leading-none font-extrabold tracking-[-0.03em] text-electric outline-offset-4 md:text-xl"
               style={{ fontStretch: "112%" }}
             >
