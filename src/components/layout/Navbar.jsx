@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useLenis } from "lenis/react";
 import Button from "@/components/ui/Button";
+import { whenSplashDone } from "@/lib/splash";
 
 // Sections the navbar links to. Each section needs a matching id, e.g. <section id="about">.
 export const NAV_LINKS = [
@@ -35,7 +36,7 @@ const rand = () => GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
  * - Each letter keeps its final width, so nothing around it shifts while it decodes.
  * With reduced motion: the name shows as is and the cursor stays still.
  */
-function Wordmark({ reduce }) {
+function Wordmark({ reduce, ready }) {
   const [chars, setChars] = useState(() => WORDMARK.map((c) => ({ c, done: true })));
   const timer = useRef(null);
 
@@ -60,13 +61,13 @@ function Wordmark({ reduce }) {
   };
 
   useEffect(() => {
-    decode(650);
+    if (ready) decode(350);
     return () => {
       clearInterval(timer.current);
       timer.current = null;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [reduce]);
+  }, [reduce, ready]);
 
   return (
     <span className="flex flex-col" onMouseEnter={() => decode()} onFocus={() => decode()}>
@@ -104,8 +105,8 @@ function Wordmark({ reduce }) {
       <motion.span
         aria-hidden="true"
         initial={reduce ? false : { opacity: 0, y: 6 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, ease: EASE, delay: 1.5 }}
+        animate={ready ? { opacity: 1, y: 0 } : undefined}
+        transition={{ duration: 0.8, ease: EASE, delay: 1.1 }}
         className="mt-1 flex items-center gap-1.5 font-sans text-[0.68rem] font-medium tracking-normal whitespace-nowrap text-muted md:text-xs"
         style={{ fontStretch: "100%" }}
       >
@@ -118,12 +119,22 @@ function Wordmark({ reduce }) {
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const [ready, setReady] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState(null);
   const menuButton = useRef(null);
   const firstLink = useRef(null);
   const reduce = useReducedMotion();
   const lenis = useLenis();
+
+  // Enter once the splash screen lifts
+  useEffect(() => {
+    let active = true;
+    whenSplashDone().then(() => active && setReady(true));
+    return () => {
+      active = false;
+    };
+  }, []);
 
   // Background once the page scrolls (the bar always stays pinned to the top)
   useEffect(() => {
@@ -203,8 +214,8 @@ export default function Navbar() {
 
       <motion.header
         initial={reduce ? false : { y: -24, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.9, ease: EASE, delay: 0.5 }}
+        animate={ready ? { y: 0, opacity: 1 } : undefined}
+        transition={{ duration: 0.9, ease: EASE, delay: 0.3 }}
         className="fixed inset-x-0 top-0 z-50"
       >
         <div
@@ -219,7 +230,7 @@ export default function Navbar() {
               className="group -m-1 rounded-[8px] p-1 font-display text-lg leading-none font-extrabold tracking-[-0.03em] text-electric outline-offset-4 md:text-xl"
               style={{ fontStretch: "112%" }}
             >
-              <Wordmark reduce={reduce} />
+              <Wordmark reduce={reduce} ready={ready} />
             </a>
 
             {/* Desktop links */}

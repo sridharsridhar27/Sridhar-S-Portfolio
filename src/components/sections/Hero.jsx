@@ -4,6 +4,7 @@ import { Fragment, useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { gsap, ScrollTrigger, SplitText, useGSAP } from "@/lib/gsap";
+import { whenSplashDone } from "@/lib/splash";
 import Button from "@/components/ui/Button";
 
 // three.js only runs in the browser, so load the 3D scene client-side
@@ -35,8 +36,9 @@ export default function Hero() {
   // Wait for web fonts so lines split at their final size
   useEffect(() => {
     let active = true;
-    const ready = document.fonts ? document.fonts.ready : Promise.resolve();
-    ready.then(() => active && setFontsReady(true));
+    const fonts = document.fonts ? document.fonts.ready : Promise.resolve();
+    // ...and for the splash screen to lift
+    Promise.all([fonts, whenSplashDone()]).then(() => active && setFontsReady(true));
     return () => {
       active = false;
     };

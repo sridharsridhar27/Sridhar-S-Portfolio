@@ -1,6 +1,7 @@
 import { Hubot_Sans, Mona_Sans, Martian_Mono } from "next/font/google";
 import SmoothScroll from "@/components/providers/SmoothScroll";
 import Navbar from "@/components/layout/Navbar";
+import Splash from "@/components/layout/Splash";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 
@@ -35,6 +36,7 @@ export default function RootLayout({ children }) {
     <html lang="en" className={`${hubot.variable} ${mona.variable} ${martian.variable}`}>
       <body className="min-h-screen bg-ivory text-electric">
         <SmoothScroll>
+          <Splash />
           <Navbar />
           {children}
         </SmoothScroll>
